@@ -2,6 +2,6 @@ package sourcado.liars_dice.models
 
 import java.util.UUID
 
-class Room(id: UUID, players: Collection<Player>, games: Collection<Game>) {
-    class DTO(players: Collection<Player.DTO>, games: Collection<Game.DTO>)
+class Room(id: UUID, players: Map<Int, Player>, games: Collection<Game>) {
+    class DTO(players: Map<Int, Player.DTO>, games: Collection<Game.DTO>)
 }
