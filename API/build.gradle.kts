@@ -1,9 +1,10 @@
 plugins {
-    kotlin("jvm") version "2.3.21"
-    kotlin("plugin.spring") version "2.3.21"
-    id("org.springframework.boot") version "4.1.1"
-    id("io.spring.dependency-management") version "1.1.7"
-    kotlin("plugin.lombok") version "2.3.21"
+  kotlin("jvm") version "2.3.21"
+  kotlin("plugin.spring") version "2.3.21"
+  id("org.springframework.boot") version "4.1.1"
+  id("io.spring.dependency-management") version "1.1.7"
+  kotlin("plugin.lombok") version "2.3.21"
+  kotlin("kapt") version "2.3.21"
 }
 
 group = "Sourcado"
@@ -12,35 +13,37 @@ description = "Liars_dice"
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
+      languageVersion = JavaLanguageVersion.of(25)
     }
 }
 
 repositories {
-    mavenCentral()
+  mavenCentral()
 }
 
 dependencies {
-    implementation("org.springframework.boot:spring-boot-starter-data-jdbc")
-    implementation("org.springframework.boot:spring-boot-starter-web")
-    implementation("org.jetbrains.kotlin:kotlin-reflect")
-    compileOnly("org.projectlombok:lombok")
-    runtimeOnly("com.mysql:mysql-connector-j")
-    annotationProcessor("org.projectlombok:lombok")
-    testImplementation("org.springframework.boot:spring-boot-starter-data-jdbc-test")
-    testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
-    testCompileOnly("org.projectlombok:lombok")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-    testAnnotationProcessor("org.projectlombok:lombok")
-    testImplementation(kotlin("test"))
+  implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+  implementation("org.springframework.boot:spring-boot-starter-web")
+  implementation("org.jetbrains.kotlin:kotlin-reflect")
+  implementation("org.mapstruct:mapstruct:1.6.3")
+  kapt("org.mapstruct:mapstruct-processor:1.6.3")
+  compileOnly("org.projectlombok:lombok")
+  runtimeOnly("com.mysql:mysql-connector-j")
+  annotationProcessor("org.projectlombok:lombok")
+  testImplementation("org.springframework.boot:spring-boot-starter-data-jdbc-test")
+  testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
+  testCompileOnly("org.projectlombok:lombok")
+  testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+  testAnnotationProcessor("org.projectlombok:lombok")
+  testImplementation(kotlin("test"))
 }
 
 kotlin {
-    compilerOptions {
-        freeCompilerArgs.addAll("-Xjsr305=strict", "-Xannotation-default-target=param-property")
-    }
+  compilerOptions {
+    freeCompilerArgs.addAll("-Xjsr305=strict", "-Xannotation-default-target=param-property")
+  }
 }
 
 tasks.withType<Test> {
-    useJUnitPlatform()
+  useJUnitPlatform()
 }

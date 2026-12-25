@@ -7,5 +7,5 @@ import org.springframework.boot.runApplication
 class LiarsDiceApplication
 
 fun main(args: Array<String>) {
-    runApplication<LiarsDiceApplication>(*args)
+  runApplication<LiarsDiceApplication>(*args)
 }

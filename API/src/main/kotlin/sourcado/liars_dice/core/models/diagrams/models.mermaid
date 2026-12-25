@@ -1,0 +1,56 @@
+classDiagram
+    Game <-- Player
+    Game <-- GameRules
+    Dice <--> Player
+    Room <--> Player
+    Room <-- Game
+    Player <--> Turn
+    Game <-- Turn
+    Turn <-- Assumption
+
+    class Dice{
+        -UUID: id
+        -Int: eyes
+    }
+
+    class Game{
+        -UUID: id
+        -GameRules: rules
+        -Player?: winner
+        -Collection<Turn> turns
+        -Int: inviteNumber
+        -ZonedDateTime: started
+        -ZonedDateTime: finished
+    }
+
+    class GameRules{
+        -UUID: id
+        -Int: diceLimit
+        -Int: eyesLimit
+    }
+
+    class Player{
+        -UUID: id
+        -String: title
+        -Collection<Dice>: dices
+    }
+
+    class Room{
+        -UUID: id
+        -Map<Int, Player>: players
+        -Collection<Game>: games
+    }
+
+    class Turn{
+        -UUID: id
+        -Player: Player
+        -Game: Game
+        -Assumption: assumption
+        -ZonedDateTime: timestamp
+    }
+
+    class Assumption{
+        -UUID: id
+        -Int: amount
+        -Int: eyes
+    }

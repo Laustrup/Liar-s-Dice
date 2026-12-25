@@ -1,5 +1,6 @@
 -- --
 -- This script will create the schema along with the tables needed for the models in this application
+-- At the moment there aren't any database version control, since it is all meant for simplicity
 -- --
 
 create schema liars_dice;
@@ -35,29 +36,34 @@ create table game_rules(
     eyes_limit smallint not null default 6
 );
 
-create table turns(
+create table games(
     id binary(16) not null default (uuid_to_bin(uuid(), 1)) primary key unique,
-    player_id binary(16) not null,
+    game_rules_id binary(16) not null,
+    winner_id binary(16),
+    invite_number bigint unsigned not null default (uuid_short()) unique,
+    started datetime not null,
+    finished datetime,
 
-    constraint fk_turn_player foreign key (player_id) references players(id)
+
+    constraint fk_game_game_rules foreign key (game_rules_id) references game_rules(id)
+        on delete cascade
+        on update cascade,
+    constraint fk_game_winner foreign key (winner_id) references players(id)
         on delete cascade
         on update cascade
 );
 
-create table games(
-id binary(16) not null default (uuid_to_bin(uuid(), 1)) primary key unique,
-game_rules_id binary(16) not null,
-winner_id binary(16),
-invite_number bigint unsigned not null default (uuid_short()) unique,
-started datetime not null,
-finished datetime,
+create table turns(
+    id binary(16) not null default (uuid_to_bin(uuid(), 1)) primary key unique,
+    player_id binary(16) not null,
+    game_id binary(16) not null,
 
-constraint fk_game_game_rules foreign key (game_rules_id) references game_rules(id)
-    on delete cascade
-    on update cascade,
-constraint fk_game_winner foreign key (winner_id) references players(id)
-    on delete cascade
-    on update cascade
+    constraint fk_turn_player foreign key (player_id) references players(id)
+        on delete cascade
+        on update cascade,
+    constraint fk_turn_game foreign key (game_id) references games(id)
+        on delete cascade
+        on update cascade
 );
 
 create table assumptions(
